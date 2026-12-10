@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Token warna: tema terang di :root, tema gelap di .dark */
+:root {
+    --ground: #F6F6F3;
+    --card: #FFFFFF;
+    --raised: #FFFFFF;
+    --hover: #F4F4EF;
+    --chip: #EFEFEA;
+    --line: #E4E4DE;
+    --line-strong: #DDDDD6;
+    --ink: #111114;
+    --muted: #5F5F69;
+    --soft: #3F3F46;
+    --accent: #4D7C0F;
+    --picked: #F3FBD9;
+}
+
+.dark {
+    --ground: #0B0B0F;
+    --card: #121217;
+    --raised: #15151B;
+    --hover: #17171F;
+    --chip: #1C1C24;
+    --line: #22222A;
+    --line-strong: #2A2A33;
+    --ink: #F4F4F5;
+    --muted: #A1A1AA;
+    --soft: #D4D4D8;
+    --accent: #C6F432;
+    --picked: #1C1F10;
+}
+
+@theme inline {
+    --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Space Grotesk Variable', 'Space Grotesk', 'Inter Variable', ui-sans-serif, sans-serif;
+    --color-ground: var(--ground);
+    --color-card: var(--card);
+    --color-raised: var(--raised);
+    --color-hover: var(--hover);
+    --color-chip: var(--chip);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-ink: var(--ink);
+    --color-muted: var(--muted);
+    --color-soft: var(--soft);
+    --color-accent: var(--accent);
+    --color-picked: var(--picked);
+    --color-lime: #C6F432;
+    --color-on-lime: #0B0B0F;
+}
+
+@layer base {
+    body {
+        @apply bg-ground text-ink font-sans antialiased;
+        transition: background-color .3s ease, color .3s ease;
+    }
+}
+
+/* Animasi */
+@keyframes rise { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
+@keyframes float-a { 0%, 100% { transform: translateY(0) rotate(-4deg) } 50% { transform: translateY(-14px) rotate(-2deg) } }
+@keyframes float-b { 0%, 100% { transform: translateY(0) rotate(5deg) } 50% { transform: translateY(12px) rotate(3deg) } }
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+@keyframes blink { 0%, 100% { opacity: 1 } 50% { opacity: .35 } }
+@keyframes pop { 0% { transform: scale(.96) } 60% { transform: scale(1.02) } 100% { transform: scale(1) } }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent) } 100% { box-shadow: 0 0 0 14px transparent } }
+@keyframes scan { 0%, 100% { top: 8% } 50% { top: 88% } }
+
+@utility animate-rise { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
+@utility animate-float-a { animation: float-a 7s ease-in-out infinite; }
+@utility animate-float-b { animation: float-b 8s ease-in-out infinite; }
+@utility animate-marquee { animation: marquee 28s linear infinite; }
+@utility animate-blink { animation: blink 1.6s ease-in-out infinite; }
+@utility animate-pop { animation: pop .35s ease both; }
+@utility animate-ring { animation: ring 1.4s ease-out infinite; }
+@utility animate-scan { animation: scan 2.4s ease-in-out infinite; }
+
+/* Elemen yang muncul saat di-scroll (lihat resources/js/app.js) */
+[data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1); }
+[data-reveal].is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    [data-reveal] { opacity: 1; transform: none; }
+}
